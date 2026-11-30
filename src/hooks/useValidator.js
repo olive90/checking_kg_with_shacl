@@ -35,31 +35,3 @@ export function useValidator() {
 
   return { ...state, validate }
 }
-
-
-// import { useCallback, useEffect, useRef, useState } from 'react'
-
-// export function useValidator() {
-//   const workerRef = useRef(null)
-//   const [state, setState] = useState({ status: 'idle', result: null, error: null })
-
-//   useEffect(() => {
-//     workerRef.current = new Worker(
-//       new URL('../workers/validator.worker.js', import.meta.url),
-//       { type: 'module' }
-//     )
-//     workerRef.current.onmessage = ({ data }) =>
-//       setState(data.ok
-//         ? { status: 'done', result: data, error: null }
-//         : { status: 'error', result: null, error: data.error })
-//     return () => workerRef.current.terminate()
-//   }, [])
-
-//   const validate = useCallback((shapes, data, dataExt = 'ttl', inference = 'rdfs') => {
-//     console.log('2. validate called')
-//     setState((s) => ({ ...s, status: 'running' }))
-//     workerRef.current.postMessage({ shapes, data, dataExt, inference })
-//   }, [])
-
-//   return { ...state, validate }
-// }
